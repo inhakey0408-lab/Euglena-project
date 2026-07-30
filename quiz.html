@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euglena: Quiz Challenge</title>
+    <style>
+        :root { 
+            --primary: #2e7d32; 
+            --dark: #1b5e20; 
+            --accent: #ff9100; 
+            --text: #333333; 
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { color: var(--text); background-color: #f9fbf9; line-height: 1.6; text-align: center; }
+        
+        header { background-color: var(--primary); color: white; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav-brand { font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+        .nav-links { display: flex; gap: 0.8rem; }
+        .nav-link-btn { background: rgba(255,255,255,0.2); color: white; text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; transition: background 0.2s; }
+        .nav-link-btn:hover { background: rgba(255,255,255,0.3); }
+        .nav-home-btn { background: #ffffff; color: var(--dark); }
+        .nav-home-btn:hover { background: #f0f0f0; color: var(--dark); }
+        
+        .quiz-container { max-width: 750px; margin: 3rem auto; padding: 2rem; text-align: left; }
+        h3 { font-size: 2.2rem; color: var(--dark); margin-bottom: 0.5rem; border-bottom: 3px solid var(--primary); padding-bottom: 0.5rem; display: block; text-align: center; }
+        
+        .trivia-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 3rem; position: relative; border-left: 8px solid var(--primary); }
+        .night-card { border-left-color: #1a237e; }
+        
+        .badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 12px; font-weight: bold; font-size: 0.85rem; margin-bottom: 1rem; text-transform: uppercase; }
+        .day-badge { background: #fffde7; color: #f57f17; border: 1px solid #fbc02d; }
+        .night-badge { background: #e8eaf6; color: #1a237e; border: 1px solid #3f51b5; }
+        
+        .question-text { font-size: 1.25rem; font-weight: 600; color: #222; margin-bottom: 1.5rem; }
+        
+        .option-label { display: block; background: #f5f5f5; border: 2px solid #e0e0e0; border-radius: 6px; padding: 1rem; margin-bottom: 0.8rem; font-size: 1.05rem; cursor: pointer; font-weight: 500; transition: background 0.2s; color: #333; }
+        .option-label:hover { background: #eeeeee; }
+        
+        .quiz-input { display: none; }
+        .response-box { display: none; padding: 1rem; margin-top: 0.5rem; border-radius: 4px; font-weight: bold; margin-bottom: 1rem; }
+        
+        /* Wrong choice visibility toggles */
+        #wrong1a:checked ~ .resp-1a, #wrong1b:checked ~ .resp-1b,
+        #wrong2a:checked ~ .resp-2a, #wrong2b:checked ~ .resp-2b,
+        #wrong3a:checked ~ .resp-3a, #wrong3b:checked ~ .resp-3b { display: block; background: #ffcdd2; color: #c62828; border: 1px solid #ef9a9a; }
+        
+        /* Correct choice action visibility toggles */
+        #correct1:checked ~ .correct-box1, #correct2:checked ~ .correct-box2,
+        #correct3:checked ~ .correct-box3 { display: block; background: #c8e6c9; color: #256029; border: 1px solid #a1dfa5; }
+
+        #correct1:checked ~ label[for="correct1"], #correct2:checked ~ label[for="correct2"],
+        #correct3:checked ~ label[for="correct3"] { background: #e8f5e9; border-color: var(--primary); }
+
+        .master-reveal { display: none; background: #fff3e0; border: 1px dashed var(--accent); padding: 1.2rem; border-radius: 6px; margin-top: 1.5rem; color: #333; }
+        .master-trigger { display: none; }
+        .master-btn { background: var(--accent); color: white; padding: 0.6rem 1.2rem; border-radius: 4px; font-weight: bold; cursor: pointer; display: inline-block; margin-top: 0.5rem; text-align: center; }
+        
+        .master-trigger:checked ~ .master-reveal { display: block; }
+        .master-trigger:checked ~ .master-btn { display: none; }
+
+        footer { background-color: var(--dark); color: white; text-align: center; padding: 1.5rem; margin-top: 5rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="nav-brand">🔬 EuglenaPortal</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link-btn nav-home-btn">Home</a>
+            <a href="2.html" class="nav-link-btn">Exploration</a>
+            <a href="quiz.html" class="nav-link-btn">Quiz</a>
+        </div>
+    </header>
+
+    <div class="quiz-container">
+        <h3>Euglena Trivia Challenge</h3>
+        <p style="margin-bottom: 2.5rem; text-align: center; color: #555; font-size: 1.1rem;">
+            Test your knowledge! Select your answer for each question to see if you are right.
+        </p>
+
+        <!-- QUESTION 1 -->
+        <div class="trivia-card">
+            <span class="badge day-badge">Question 1 — Day Mode</span>
+            <p class="question-text">The sun is shining brightly over the lake. How does the Euglena cell make food?</p>
+            <input type="radio" name="q1" id="wrong1a" class="quiz-input">
+            <input type="radio" name="q1" id="correct1" class="quiz-input">
+            <input type="radio" name="q1" id="wrong1b" class="quiz-input">
+            <label for="wrong1a" class="option-label">A) It uses its tail to trap swimming pond fish.</label>
+            <label for="correct1" class="option-label">B) It activates its green chloroplast solar panels to run photosynthesis.</label>
+            <label for="wrong1b" class="option-label">C) It moves into dark deep mud channels to search for wild mushrooms.</label>
+            <div class="response-box resp-1a">❌ Wrong! Try again. Euglena is microscopic and cannot catch fish!</div>
+            <div class="response-box resp-1b">❌ Wrong! Try again. Shaded mud banks prevent it from catching sun rays.</div>
+            <div class="response-box correct-box1">🎉 Correct! Sunlight fuels its autotrophic plant properties.</div>
+            <input type="checkbox" id="m1" class="master-trigger">
+            <label for="m1" class="master-btn">Show Answer & Move On 💡</label>
+            <div class="master-reveal"><strong>📋 Lesson Note:</strong> The correct choice is <strong>B</strong>. During sunny daytime hours, Euglena acts as a plant and relies on photosynthesis.</div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="trivia-card night-card">
+            <span class="badge night-badge">Question 2 — Night Mode</span>
+            <p class="question-text">Pitch black night falls over the water. Since there is zero light, what must the Euglena do to survive?</p>
+            <input type="radio" name="q2" id="correct2" class="quiz-input">
+            <input type="radio" name="q2" id="wrong2a" class="quiz-input">
+            <input type="radio" name="q2" id="wrong2b" class="quiz-input">
+            <label for="correct2" class="option-label">A) It shifts to animal mode and absorbs organic matter directly from the water.</label>
+            <label for="wrong2a" class="option-label">B) It freezes completely solid until morning arrives.</label>
+            <label for="wrong2b" class="option-label">C) It turns on a tiny interior light bulb to keep running photosynthesis.</label>
+            <div class="response-box resp-2a">❌ Wrong! Try again. It would starve if it just stayed frozen solid.</div>
+            <div class="response-box resp-2b">❌ Wrong! Try again. Microscopic cells do not contain actual electric bulbs!</div>
+            <div class="response-box correct-box2">🎉 Correct! It acts as a heterotroph (animal mode) in the dark.</div>
+            <input type="checkbox" id="m2" class="master-trigger">
+            <label for="m2" class="master-btn">Show Answer & Move On 💡</label>
+            <div class="master-reveal"><strong>📋 Lesson Note:</strong> The correct choice is <strong>A</strong>. Without light, its chloroplasts shrink, and it feeds on surrounding organic waste like an animal.</div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div class="trivia-card">
+            <span class="badge day-badge">Question 3 — Cell Structures</span>
+            <p class="question-text">What is the special job of the bright red circle eyespot (stigma) located near the tail?</p>
+            <input type="radio" name="q3" id="wrong3a" class="quiz-input">
+            <input type="radio" name="q3" id="wrong3b" class="quiz-input">
+            <input type="radio" name="q3" id="correct3" class="quiz-input">
+            <label for="wrong3a" class="option-label">A) It helps the cell look at other microorganisms swimming by.</label>
+            <label for="wrong3b" class="option-label">B) It pumps toxic waste out of the main cell body.</label>
+            <label for="correct3" class="option-label">C) It senses the direction of the sunlight so the cell knows where to swim.</label>
+            <div class="response-box resp-3a">❌ Wrong! Try again. The eyespot cannot view distinct video images like a real human eye.</div>
+            <div class="response-box resp-3b">❌ Wrong! Try again. It doesn't handle cell waste removal.</div>
+            <div class="response-box correct-box3">🎉 Correct! It acts as a compass sensor to navigate towards the sun.</div>
+            <input type="checkbox" id="m3" class="master-trigger">
+            <label for="m3" class="master-btn">Show Answer & Move On 💡</label>
+            <div class="master-reveal"><strong>📋 Lesson Note:</strong> The correct choice is <strong>C</strong>. The red eyespot blocks certain angles of light to help the cell navigate towards the sun.</div>
+        </div>
+
+    </div>
+
+    <footer><p>&copy; 2026 Euglena Portal</p></footer>
+</body>
+</html>
