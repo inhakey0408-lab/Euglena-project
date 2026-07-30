@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Euglena Experience</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --dark: #1b5e20;
+            --accent: #ff9100;
+            --text: #333333;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { color: var(--text); background-color: #f9fbf9; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: white; padding: 1rem 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav-brand { font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+        .hero { background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(27, 94, 32, 0.95)), url('https://unsplash.com') no-repeat center center/cover; color: white; padding: 8rem 2rem; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .hero h2 { font-size: 3rem; margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.3rem; max-width: 750px; margin: 0 auto 2.5rem auto; line-height: 1.8; }
+        .button-group { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .main-btn { background-color: white; color: var(--dark); padding: 1rem 2rem; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; border: none; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: all 0.2s ease; }
+        .main-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        .btn-game-color { background-color: var(--accent); color: white; }
+        footer { background-color: var(--dark); color: white; text-align: center; padding: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header><a href="index.html" class="nav-brand">🔬 EuglenaPortal</a></header>
+    <div class="hero">
+        <h2>The Microscopic Wonder</h2>
+        <p>Euglena is a fascinating single-celled organism that breaks all traditional biological rules. Moving actively like an animal using its flagellum while generating clean sugar from sunlight like a plant, this hybrid life form holds deep secrets to evolution and future human sustainability models.</p>
+        <div class="button-group">
+            <a href="2.html" class="main-btn">Start Exploring →</a>
+            <a href="quiz.html" class="main-btn btn-game-color">Play Quiz Game 🎮</a>
+        </div>
+    </div>
+    <footer><p>&copy; 2026 Euglena Portal</p></footer>
+</body>
+</html>
